@@ -1,0 +1,261 @@
+﻿.profile {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+  background:
+    radial-gradient(ellipse at 25% 15%, #12304a, transparent 66%), #0a1320;
+  border: 1px solid var(--edge);
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 18px;
+}
+.portrait {
+  width: 30%;
+  flex-shrink: 0;
+  max-width: 290px;
+}
+.face {
+  display: grid;
+  place-items: center;
+  background: #274059;
+  color: #b6edff;
+  font-size: 28px;
+  font-weight: 600;
+  width: 76px;
+  height: 86px;
+  object-fit: cover;
+  flex: none;
+  border-radius: 8px;
+}
+.profile .face {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+}
+.profile h2 {
+  font-size: clamp(30px, 4vw, 54px);
+}
+.profile a,
+.battleBody a,
+.chapter .lead {
+  color: var(--cyan);
+}
+.profile .source {
+  display: block;
+  width: fit-content;
+  color: #95a9bc;
+  font-size: 12px;
+  margin-top: 20px;
+}
+.people .row {
+  padding: 10px;
+  gap: 13px;
+}
+.people .row small {
+  font-size: 13px;
+}
+.people .row:hover {
+  border-color: #5486a4;
+}
+.people .row span {
+  overflow-wrap: anywhere;
+}
+.explanation {
+  border-left: 3px solid var(--cyan);
+  padding: 20px 28px;
+  background: linear-gradient(100deg, #10263b, #0c1421);
+  border-radius: 0 12px 12px 0;
+}
+.explanation h3,
+.explanation p {
+  margin: 0;
+}
+.explanation p {
+  margin-top: 14px;
+  max-width: 80ch;
+}
+.board {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #24425a;
+  background: #0a1523;
+}
+.earthMap {
+  background: radial-gradient(ellipse, #0b263d, #050e1a);
+  position: relative;
+  overflow: hidden;
+}
+.earthMap > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+}
+.earthMap .zoom {
+  right: 15px;
+  bottom: 14px;
+  display: flex;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #062039;
+  border: 2px solid #79e5ff;
+  color: white;
+  box-shadow:
+    0 0 0 5px #35cbff1c,
+    0 0 25px #41ceff85;
+  font: bold 14px Inter;
+  width: 30px;
+  height: 30px;
+}
+.pin[aria-pressed="true"],
+.pin:hover,
+.pin:focus-visible {
+  background: #ffd07c;
+  border-color: #fff0c6;
+  box-shadow:
+    0 0 0 6px #ffa04538,
+    0 0 18px #ffb4318a;
+  z-index: 2;
+  color: #361a02;
+}
+.pin span {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 600 12px Inter;
+  color: white;
+  padding: 6px 10px;
+  white-space: nowrap;
+  background: #050e1ae8;
+  border-radius: 6px;
+}
+.pin:nth-of-type(1) span {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+.pin[aria-pressed="true"] span,
+.pin:hover span,
+.pin:focus-visible span {
+  display: block;
+}
+.locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 20px;
+  border-top: 1px solid #24364e;
+}
+.locations button {
+  font-size: 13px;
+  border: 1px solid #2d465d;
+  padding: 9px 12px;
+  border-radius: 30px;
+}
+.locations b,
+.locations svg {
+  color: var(--cyan);
+  font-size: 12px;
+}
+.locations svg {
+  width: 14px;
+  height: 14px;
+}
+.locations [aria-pressed="true"] {
+  color: #ffd786;
+  background: #6746124f;
+  border-color: #ba9145;
+}
+.locations [aria-pressed="true"] b {
+  color: inherit;
+}
+.battleBody {
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  gap: 4%;
+  margin-top: 32px;
+}
+.battleBody img {
+  width: 100%;
+  border-radius: 12px;
+}
+.battleBody > a {
+  align-self: start;
+}
+.battleBody .tools button {
+  display: flex;
+}
+.battleBody small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aecde3;
+}
+.battleBody h3 {
+  margin: 12px 0 8px;
+  font-size: 34px;
+}
+.battleBody .next {
+  display: flex;
+  width: fit-content;
+}
+@media (max-width: 700px) {
+  .profile {
+    display: block;
+  }
+  .portrait {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 22px;
+  }
+  .profile .face {
+    aspect-ratio: 1.35;
+  }
+  .pin {
+    width: 21px;
+    height: 21px;
+    font-size: 11px;
+    border-width: 1px;
+  }
+  .pin span {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .pin:nth-of-type(9) span {
+    left: 0;
+    transform: none;
+  }
+  .earthMap .zoom {
+    bottom: 5px;
+    right: 5px;
+    gap: 3px;
+  }
+  .earthMap .zoom button {
+    height: 24px;
+    width: 24px;
+  }
+  .locations {
+    padding: 12px;
+    gap: 7px;
+  }
+  .locations button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .battleBody {
+    display: block;
+  }
+  .battleBody > a {
+    display: none;
+  }
+  .battleBody .line {
+    gap: 10px;
+  }
+  .battleBody .tools {
+    flex: none;
+  }
+}

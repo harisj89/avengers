@@ -1,0 +1,290 @@
+﻿.chips,
+.picker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.chips a,
+.chips button {
+  background: #0f2032;
+  border: 1px solid #2a475e;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 13px;
+  max-width: 100%;
+  text-align: left;
+}
+.chips a:hover,
+.chips button:hover,
+.chips [aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.chips .face {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 10px;
+}
+.picker .face {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+.gold {
+  --cyan: #ffbe65;
+  --edge: #453b2f;
+}
+.gold .picker,
+.cosmos .picker {
+  padding: 15px;
+  background: #0e1723;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.picker select {
+  min-width: 0;
+  max-width: 100%;
+}
+.beat {
+  border-left: 1px solid var(--cyan);
+  padding: 12px 10px 15px 25px;
+  position: relative;
+  margin: 20px 0 0 6px;
+  background: linear-gradient(90deg, #13223670, transparent);
+}
+.beat:before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 15px var(--cyan);
+}
+.beat h3,
+.cause h3,
+.flight h3 {
+  margin: 12px 0;
+}
+.beat small,
+.beat a,
+.cause a,
+.flight a,
+.graphLayout strong,
+.cosmos .picker a {
+  color: var(--cyan);
+}
+.beat small,
+.flight small {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.beat p {
+  margin: 10px 0;
+}
+.beat .chips a {
+  color: #d9e7fc;
+}
+.cause,
+.graphLayout,
+.mapLayout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 26px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: #091322;
+  overflow: hidden;
+}
+.cause {
+  grid-template-columns: 155px 1fr;
+  padding: 22px;
+}
+.cause img {
+  width: 100%;
+  border-radius: 10px;
+}
+.graph {
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+  background: radial-gradient(circle, #154266 0, #0d2137 35%, transparent 70%);
+}
+.graph:before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1px dashed #4393b780;
+  border-radius: 50%;
+}
+.graph svg {
+  width: 100%;
+  height: 100%;
+}
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: 6px;
+  width: 27%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px black;
+}
+.hub .face {
+  width: 48%;
+  max-width: 85px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #61c2e9;
+  box-shadow: 0 0 14px #61c2e93b;
+  font-size: 15px;
+}
+.hub[aria-pressed="true"] {
+  color: #ffbf64;
+}
+.hub[aria-pressed="true"] .face {
+  border-color: #ffbf64;
+}
+.graphLayout section,
+.flight {
+  padding: 22px;
+  min-width: 0;
+}
+.graphLayout section {
+  padding-left: 0;
+}
+.mapLayout {
+  grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+.space3d {
+  position: relative;
+  min-height: 510px;
+  background: radial-gradient(ellipse at 65% 50%, #102e4d, #040911 75%);
+  overflow: hidden;
+}
+.space3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.space3d canvas:active {
+  cursor: grabbing;
+}
+.planetName {
+  position: absolute;
+  transform: translate(-50%, 14px);
+  font-size: 11px;
+  text-shadow: 0 1px 4px #010408;
+  background: #040b16b5;
+  padding: 4px 6px;
+  border-radius: 5px;
+  color: #b1d3e8;
+  white-space: nowrap;
+}
+.planetName.lit {
+  color: #ffd078;
+  border: 1px solid #ffc16b90;
+  z-index: 1;
+}
+.planetName[hidden] {
+  display: none;
+}
+.space3d .zoom {
+  display: flex;
+  bottom: 12px;
+  right: 12px;
+}
+.space3d.fallback {
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+  padding: 16px;
+  gap: 12px;
+}
+.fallback canvas {
+  display: none;
+}
+.fallback .planetName {
+  position: static;
+  transform: none;
+  font-size: 14px;
+}
+.flight {
+  border-left: 1px solid var(--edge);
+}
+.flight strong {
+  color: #ffbe65;
+}
+.flight .picker {
+  border: 0;
+  padding: 0;
+}
+.flight button {
+  font-size: 13px;
+  padding: 0 14px;
+}
+.flight .chips a {
+  color: white;
+}
+.detail > div {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .mapLayout,
+  .graphLayout {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+  .graphLayout section {
+    padding: 20px;
+  }
+  .space3d {
+    min-height: 390px;
+  }
+  .hub {
+    font-size: 11px;
+  }
+  .cause {
+    padding: 14px;
+    grid-template-columns: 1fr;
+  }
+  .cause img {
+    display: none;
+  }
+  .picker select {
+    flex: 1 1 170px;
+  }
+  .flight {
+    border-top: 1px solid var(--edge);
+    border-left: none;
+  }
+  .planetName {
+    font-size: 10px;
+  }
+  .beat {
+    padding-left: 16px;
+  }
+  .gold .tabs {
+    margin-top: 10px;
+  }
+  .graph {
+    margin: 10px 0;
+  }
+}
