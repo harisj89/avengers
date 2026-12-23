@@ -288,3 +288,7 @@
     margin: 10px 0;
   }
 }
+.routeStatus[data-status="Unconfirmed"] {
+  color: #ffca72;
+  font-weight: 700;
+}

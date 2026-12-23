@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { places, journeys } from "./journeys";
+import { places, journeys, travelOrder } from "./journeys";
 import { people, film } from "./guide";
 import { Face } from "./Faces";
 import { Plus, Minus, Scan, ArrowRight } from "lucide-react";
@@ -262,7 +262,7 @@ export default function Universe({ id, safe }) {
     [show, reveal] = useState(false);
   const leg = journeys[i],
     visible = safe(leg.work) || show;
-  const available = journeys.filter(
+  const available = travelOrder.filter(
     (j) =>
       (world < 0 || j.to === world || j.from === world) &&
       (who < 0 || j.ids.includes(who)),
@@ -274,7 +274,9 @@ export default function Universe({ id, safe }) {
   function pick(n) {
     filter(-1);
     choose(n);
-    change(journeys.find((j) => n === -1 || j.from === n || j.to === n).index);
+    change(
+      travelOrder.find((j) => n === -1 || j.from === n || j.to === n).index,
+    );
   }
   const idx = available.indexOf(leg);
   return (
@@ -305,7 +307,9 @@ export default function Universe({ id, safe }) {
             const n = +e.target.value;
             filter(n);
             choose(-1);
-            change(journeys.find((j) => n === -1 || j.ids.includes(n)).index);
+            change(
+              travelOrder.find((j) => n === -1 || j.ids.includes(n)).index,
+            );
           }}
         >
           <option value={-1}>All travelers</option>
@@ -338,7 +342,12 @@ export default function Universe({ id, safe }) {
               <strong>
                 {places[leg.from][0]} → {places[leg.to][0]}
               </strong>
-              <p>{leg.method}</p>
+              <p>
+                <em>{leg.kind}</em> · {leg.method}
+              </p>
+              <small className="routeStatus" data-status={leg.verification}>
+                {leg.verification}
+              </small>
               <p>{leg.text}</p>
               <div className="chips">
                 {leg.ids.map((n) => (
@@ -390,7 +399,10 @@ export default function Universe({ id, safe }) {
           >
             {k + 1} ·{" "}
             {safe(j.work)
-              ? places[j.from][0] + " → " + places[j.to][0]
+              ? places[j.from][0] +
+                " → " +
+                places[j.to][0] +
+                (j.verification === "Unconfirmed" ? " · Unconfirmed" : "")
               : film(j.work).title}
           </button>
         ))}

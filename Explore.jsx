@@ -13,7 +13,7 @@ import {
   orderBy,
   family,
 } from "./history";
-import { journeys } from "./journeys";
+import { travelOrder } from "./journeys";
 const pick = (i) => people[i].name;
 const sorted = roster.slice().sort((a, b) => pick(a).localeCompare(pick(b)));
 function Picker({ id, choose, label = "Choose a character" }) {
@@ -35,7 +35,7 @@ export function FilmStory({ id }) {
   const [long, toggle] = useState(false);
   const story = scenes[id - 1];
   if (!story) return null;
-  const map = journeys.find((j) => j.work === id);
+  const map = travelOrder.find((j) => j.work === id);
   return (
     <div className="story">
       <button
@@ -108,7 +108,7 @@ export function FilmStory({ id }) {
 }
 export function ProfileLinks({ id }) {
   const i = identity(id);
-  const route = journeys.find((j) => j.ids.includes(i));
+  const route = travelOrder.find((j) => j.ids.includes(i));
   return (
     <div className="chips">
       <a href={"#timeline/" + i}>
@@ -568,6 +568,11 @@ export function Timeline({ id, safe }) {
             {unlocked ? (
               <>
                 <h3>{e.kind}</h3>
+                {e.verification && (
+                  <small className="routeStatus" data-status={e.verification}>
+                    {e.verification}
+                  </small>
+                )}
                 <p>{e.text}</p>
                 <a href={"#" + e.target}>
                   Explore <ArrowRight />

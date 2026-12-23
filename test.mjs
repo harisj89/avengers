@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { createServer } from "vite";
 import { chromium } from "playwright-core";
 import { readFileSync, existsSync } from "node:fs";
@@ -27,7 +27,8 @@ for (const [i, p] of people.entries()) {
 }
 const h = await server.ssrLoadModule("/history.js");
 const { people: directory } = await server.ssrLoadModule("/guide.js");
-const { places, journeys } = await server.ssrLoadModule("/journeys.js");
+const { places, journeys, travelOrder } =
+  await server.ssrLoadModule("/journeys.js");
 const { lens } = await server.ssrLoadModule("/lens.js");
 assert.equal(h.scenes.length, 39);
 assert.equal(lens.length, 39);
@@ -45,8 +46,52 @@ for (const e of h.edges)
   assert(
     directory[e.a] && directory[e.b] && e.a !== e.b && stories[e.work - 1],
   );
-for (const j of journeys)
-  assert(places[j.from] && places[j.to] && stories[j.work - 1]);
+const kinds = [
+  "Physical crossing",
+  "Time travel",
+  "Mind only",
+  "Unseen",
+  "World collision",
+];
+for (const j of journeys) {
+  assert(
+    places[j.from] &&
+      places[j.to] &&
+      stories[j.work - 1] &&
+      kinds.includes(j.kind) &&
+      j.ids.every((id) => directory[id]),
+    "journey " + j.index + " needs a valid kind",
+  );
+  if (j.index === 7 || j.work === 39 || j.kind === "Unseen")
+    assert.equal(j.verification, "Unconfirmed");
+}
+assert.deepEqual(new Set(travelOrder), new Set(journeys));
+for (const [id, work, expected] of [
+  [25, 19, ["Knowhere", "Sanctuary II", "Vormir"]],
+  [4, 22, ["Earth-616", "Morag", "Vormir"]],
+  [13, 22, ["Earth-616", "Morag", "Vormir"]],
+]) {
+  const legs = travelOrder.filter((j) => j.work === work && j.ids.includes(id));
+  assert.deepEqual(
+    legs.map((j) => [places[j.from][0], places[j.to][0]]),
+    [
+      [expected[0], expected[1]],
+      [expected[1], expected[2]],
+    ],
+  );
+  assert.deepEqual(
+    h.events
+      .filter(
+        (e) => e.id === id && e.work === work && e.target.startsWith("map/"),
+      )
+      .map((e) => e.target),
+    legs.map((j) => "map/" + j.index),
+  );
+}
+assert.equal(journeys[20].method, "Benatar");
+assert.equal(journeys[20].kind, "Physical crossing");
+assert.equal(journeys[45].kind, "Time travel");
+assert(!journeys[7].ids.includes(139));
 for (let i = 0; i < places.length; i++)
   assert(journeys.some((j) => j.from === i || j.to === i));
 for (const n of Object.keys(read("portraits")))
@@ -128,6 +173,11 @@ try {
   await p.getByText("Selected watch path").waitFor();
   await visit("spoilers");
 
+  await visit("map/7");
+  await p.getByText("Reveal route").waitFor();
+  assert.equal(await p.locator(".routeStatus").count(), 0);
+  await click("Reveal route");
+  await p.locator(".flight .routeStatus", { hasText: "Unconfirmed" }).waitFor();
   await visit("map/24");
   await click("Reveal route");
   await p.getByText(/America escapes with/).waitFor();
@@ -144,6 +194,20 @@ try {
   await p.getByText(/A dropped Tesseract/).waitFor();
   await visit("spoilers");
   await click("Show all spoilers");
+  await visit("map/48");
+  await p
+    .locator(".flight strong", { hasText: "Knowhere → Sanctuary II" })
+    .waitFor();
+  await click("Next");
+  await p
+    .locator(".flight strong", { hasText: "Sanctuary II → Vormir" })
+    .waitFor();
+  await p.getByLabel("Traveler", { exact: true }).selectOption("13");
+  await p.locator(".flight strong", { hasText: "Earth-616 → Morag" }).waitFor();
+  await click("Next");
+  await p.locator(".flight strong", { hasText: "Morag → Vormir" }).waitFor();
+  await visit("map/39");
+  await p.locator(".flight .routeStatus", { hasText: "Unconfirmed" }).waitFor();
   await visit("film/19");
   await click("Read the full story");
   await p.getByText(/On Titan the heroes/).waitFor();

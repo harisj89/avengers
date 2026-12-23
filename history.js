@@ -2,7 +2,7 @@ import { people, stories, chronology } from "./guide";
 import source from "./stories.json";
 import { ensemble } from "./ensemble";
 import { chapters } from "./chapters";
-import { journeys, places } from "./journeys";
+import { travelOrder, places } from "./journeys";
 import { branches } from "./branches";
 export const identity = (id) =>
   ({ 7: 60, 20: 53, 38: 32, 59: 48, 65: 30, 67: 16, 8: 47 })[id] ?? id;
@@ -125,9 +125,9 @@ for (const e of ensemble)
       work: e.ids[0],
     });
 export const events = [];
-function record(cast, work, kind, text, target = "film/" + work) {
+function record(cast, work, kind, text, target = "film/" + work, verification) {
   for (const id of new Set(cast.map(identity)))
-    events.push({ id, work, kind, text, target });
+    events.push({ id, work, kind, text, target, verification });
 }
 scenes.forEach((s, i) =>
   s.acts.forEach((a, j) => record(a.cast, i + 1, "Scene " + (j + 1), a.text)),
@@ -143,13 +143,14 @@ people.slice(0, 72).forEach((p, i) =>
       record([i], c.film, c.title, c.story, "chapter/" + n);
   }),
 );
-journeys.forEach((j) =>
+travelOrder.forEach((j) =>
   record(
     j.ids,
     j.work,
     places[j.from][0] + " → " + places[j.to][0],
     j.text,
     "map/" + j.index,
+    j.verification,
   ),
 );
 export const variants = branches;
