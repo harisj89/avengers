@@ -1,5 +1,11 @@
 ﻿# Avengers Atlas
 
+Avengers Atlas is a fan-made interactive guide to the Marvel Cinematic Universe. Follow a character across timelines, trace the consequences of a battle or explore travel between worlds on a 3D map. Spoiler controls let you choose when to reveal each story.
+
+See the [feature overview](docs/marketing-readme.md) for a tour of the Atlas.
+
+## Local setup
+
 Run `npm ci` and `npm run dev` with Node 22.16 or newer. The site uses React and Vite with hash routes. `npm run build` creates a static site in dist. Serve at the root of a host. No account, backend or API key is needed. Bookmarks and watched titles use browser local storage.
 
 Run `npm test` with Chrome installed. The tests start a separate local Vite instance and use Playwright.

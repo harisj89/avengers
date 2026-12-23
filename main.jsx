@@ -185,8 +185,8 @@ function Map({ full = false }) {
               <em>Atlas</em>
             </h1>
             <p>
-              Explore the movies, characters and timelines that connect the
-              Avengers across the multiverse.
+              Follow a hero across timelines, trace a battle’s aftermath or
+              explore the worlds of the Avengers in 3D.
             </p>
             <div className="buttons">
               <button className="primary" onClick={() => go("map")}>
@@ -700,7 +700,7 @@ function App() {
                 {row(
                   "Timeline",
                   "timeline",
-                  "Follow cause and effect",
+                  "Compare character histories and variants",
                   <GitBranch />,
                 )}
                 {row(
@@ -724,7 +724,7 @@ function App() {
                 {row(
                   "Story questions",
                   "why",
-                  "Simple answers to the big questions",
+                  "Portals, time travel and endings explained",
                   <Search />,
                 )}
                 {row(
@@ -1091,7 +1091,7 @@ function App() {
         {invalid ? <a href="#home">Return to overview</a> : body()}
       </main>
       <footer>
-        Avengers Atlas · Fan-made guide based on the supplied Atlas{" "}
+        Avengers Atlas · A fan-made guide to the MCU{" "}
         <a href="#page/103">Sources & scope</a>
         <a href="#spoilers">Spoiler settings</a>
       </footer>

@@ -49,8 +49,8 @@ export function FilmStory({ id }) {
         <>
           {id >= 38 && (
             <p>
-              Based on the supplied Atlas. Some events and scene order remain
-              unverified.
+              Based on the illustrated Avengers Atlas. Some events and their
+              order remain unverified.
             </p>
           )}
           <section className="beat">

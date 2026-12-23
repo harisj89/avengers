@@ -1,15 +1,14 @@
-**Lost track of which Loki is which?**
+# Avengers Atlas — How the MCU Fits Together
 
-I’ve been building Avengers Atlas to make the MCU easier to follow.
+I built Avengers Atlas to make it easier to follow the Marvel Cinematic Universe across movies, shows and alternate timelines.
 
-- 🎬 39 movie guides with story breakdowns, plus 24 grouped recaps of shows, shorts and specials
-- 🧑‍🚀 170 characters and 233 histories, including alternate versions
-- 🦋 A Butterfly Effect view that shows why one event leads to another
-- 🌌 A 3D map with 23 destinations and 49 route segments. Follow America Chavez across realities.
-- ⚔️ Ten battles to explore, with eight locations on an interactive world map
-- 🔒 Recaps and endings stay hidden by default. Mark titles watched or reveal the full story.
-- 🚫 No sign-up and no account. Your progress stays in your browser
+Start with the Battle of New York. Follow Tony Stark into *Iron Man 3*, see how the cleanup crew sets up *Spider-Man: Homecoming*, or trace the Tesseract’s journey through the multiverse.
 
-Which character’s story would you follow first?
+- 🎬 Catch up with 39 movie guides and 24 grouped recaps of shows, shorts and specials.
+- 🦸 Follow 170 characters through 233 timelines, including alternate versions.
+- 🌌 Explore 23 destinations on a 3D map and see how characters travel between them.
+- 🦋 Use the Butterfly Effect to follow one decision across several films.
 
-#Marvel #MCU #Avengers #Multiverse
+Recaps and endings stay hidden until you choose to see them. No account needed.
+
+#AvengersAtlas #Marvel #MCU #Avengers

@@ -1,21 +1,12 @@
-# Avengers — Multiverse Atlas
+# Avengers Atlas
 
-**Follow a hero. Trace a timeline. See how the stories connect.**
+A fan-made interactive guide to the Marvel Cinematic Universe. Pick a movie to see what led up to it, follow a character across timelines, or explore the multiverse in 3D.
 
-Explore the Marvel Cinematic Universe like never before. From Iron Man’s first suit to the mysteries of the multiverse, discover how characters, movies, battles and decisions are interconnected through an immersive, interactive experience.
+- **Watch guide** — 39 films and 24 grouped recaps of shows, shorts and specials.
+- **Character timelines** — 170 characters and 63 alternate paths.
+- **Relationship maps** — 182 connections between allies, rivals and family members.
+- **Butterfly Effect** — Follow the consequences of a choice from one film to the next.
+- **Multiverse explorer** — 23 destinations and 49 travel routes, with unconfirmed journeys flagged.
+- **Battle maps** — Eight locations on Earth and two encounters beyond it.
 
-### Features
-
-- 🌌 **3D Multiverse Explorer** — Explore 23 destinations across space, time and alternate realities.
-- 🎬 **39 Movie Guides** — Stories, endings and hidden details explained.
-- 🦸 **170 Characters** — Discover heroes, villains and their histories.
-- ⏳ **Interactive Timelines** — Explore 233 paths and 1,064 character timeline entries.
-- 🕸️ **Relationship Maps** — Uncover 182 character connections.
-- 🦋 **Butterfly Effect** — Discover how one decision changes everything.
-- ⚔️ **Battle Explorer** — Select eight locations on a world map and explore two more encounters beyond Earth.
-- 💎 **Infinity Stones** — Trace their powers, owners and journeys.
-- 🌀 **Travel Tracker** — Follow 49 route segments and see which journeys remain unconfirmed.
-- 🛡️ **Spoiler Protection** — Explore at your own pace.
-- 🔍 **Search & Bookmarks** — Find and save your favorite stories.
-
-**Whether you're new to Marvel or a lifelong fan, everything connects here.**
+Spoiler protection is on by default. Bookmarks and watch progress stay in your browser.
